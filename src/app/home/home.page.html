@@ -1,8 +1,16 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-title>
-      Inbox
+      Grocery Lists
     </ion-title>
+    <ion-buttons slot="end">
+      <ion-button color="medium" (click)="logout()">
+        Logout
+      </ion-button>
+    </ion-buttons>
+    <ion-buttons slot="end">
+      <ion-button (click)="createList()">Add List</ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
@@ -20,8 +28,11 @@
   </ion-header>
 
   <ion-list>
-    @for (message of getMessages(); track message) {
-      <app-message [message]="message"></app-message>
-    }
+    <ion-item
+      *ngFor="let list of lists$ | async"
+      [routerLink]="['/list', list.id]">
+      {{ list.name }}
+    </ion-item>
   </ion-list>
+
 </ion-content>

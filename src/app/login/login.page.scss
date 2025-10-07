@@ -1,0 +1,17 @@
+ion-content {
+  --overflow: auto;
+  overflow-y: auto;
+}
+
+ion-item, ion-input {
+  z-index: 1;
+}
+
+.native-input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--ion-color-medium);
+  border-radius: 6px;
+  background: var(--ion-color-light);
+  font-size: 16px;
+}

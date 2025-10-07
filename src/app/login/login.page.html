@@ -1,0 +1,33 @@
+<ion-content class="ion-padding" [fullscreen]="true">
+  <form (ngSubmit)="login()" autocomplete="off">
+    <ion-list>
+      <ion-item button="false" detail="false" lines="none">
+            <input
+            type="email"
+            name="email"
+            placeholder="Email"
+            [(ngModel)]="email"
+            class="native-input"
+          />
+        </ion-item>
+
+        <ion-item>
+          <input
+            type="password"
+            name="password"
+            placeholder="Password"
+            [(ngModel)]="password"
+            class="native-input"
+          />
+        </ion-item>
+    </ion-list>
+
+
+    <ion-button expand="block" type="submit">Login</ion-button>
+    <ion-button expand="block" fill="clear" (click)="signup()">Sign Up</ion-button>
+
+    <ion-text color="danger" *ngIf="errorMessage">
+      <p>{{ errorMessage }}</p>
+    </ion-text>
+  </form>
+</ion-content>

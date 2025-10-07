@@ -1,0 +1,29 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+
+    <ion-title>{{ (list$ | async)?.name || 'List' }}</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button color="danger" (click)="deleteList()">
+        Delete
+      </ion-button>
+      <ion-button color="primary" (click)="shareList()">
+        Share
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-list>
+    <ion-item *ngFor="let item of (items$ | async)">
+      {{ item.name }}
+      <ion-button slot="end" color="danger" (click)="removeItem(item.id)">Remove</ion-button>
+    </ion-item>
+  </ion-list>
+
+  <ion-button expand="block" (click)="addItem()">Add Item</ion-button>
+</ion-content>
